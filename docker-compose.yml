@@ -1,0 +1,17 @@
+services:
+  cidades-historias-brasil:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cidades-historias-brasil
+    ports:
+      - "${PORT:-41837}:41837"
+    environment:
+      PORT: "41837"
+      DB_PATH: "/app/data/cidades_brasil.db"
+    volumes:
+      - cidades_brasil_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  cidades_brasil_data:
